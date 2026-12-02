@@ -1,49 +1,57 @@
-# Welcome to Task Management App!
+# MERN Task Management App
 
-Hey there! 👋 I'm Manu Bharadwaj. If you find this project useful or interesting, don't forget to give it a ⭐️.
+A learning project implementing a React task interface and an Express/Mongoose API for task persistence.
 
-## About Me
+## Stack and architecture
 
-I'm Manu Bharadwaj, a passionate Software Engineer. 
+React 18, Axios, Material UI, Express 4, Mongoose 7 and MongoDB.
 
-## Features
+```text
+React client → Express /api/tasks → Mongoose → MongoDB
+```
 
-- 📦 MERN Stack.
+- `client/`: React interface and API service.
+- `server/`: Express entry point, database connection, task model and router.
 
-## Getting Started
+## API routes
 
-To get started with this project, follow these simple steps:
+The router defines the following operations, intended to be mounted at `/api/tasks`:
 
-1.Clone the repository.
+| Method | Path | Operation |
+| --- | --- | --- |
+| GET | /api/tasks | List tasks |
+| POST | /api/tasks | Create task |
+| PUT | /api/tasks/:id | Update task |
+| DELETE | /api/tasks/:id | Delete task |
 
-2.Start Changing the Code according to your expectations. 
+## Local setup
 
+Prerequisites: Node.js/npm and local MongoDB. The database connection currently targets `mongodb://localhost/todo-app`.
 
-## How to Contribute
+Before starting the server, resolve the known startup issues below.
 
-If you'd like to contribute to this project, follow these steps:
+```bash
+cd server
+npm ci
+node index.js
+```
 
-1. Fork the repository
-2. Create a new branch
-3. Make your changes and commit them
-4. Push to your fork and open a pull request
+In another terminal:
 
-For major changes, please open an issue first to discuss what you would like to change.
+```bash
+cd client
+npm ci
+npm start
+```
 
-## Issues and Support
+The server defaults to port 8080; the React development server normally uses port 3000.
 
-If you encounter any issues or have questions, feel free to open an issue. I'll do my best to help you out.
+## Known issues
 
-## Connect with Me
+- `server/index.js` imports `./routes/tasks`, but the tracked router is `server/routes/task.js`.
+- The database connection passes legacy Mongoose options, including `useCreateIndex`, that need review for Mongoose 7 compatibility.
+- The server test script is a placeholder; automated backend tests remain to be implemented.
 
-- [LinkedIn](https://www.linkedin.com/in/manu-bharadwaj-3507a345/)
+The application has not been executed during this documentation update. These issues are documented rather than silently changing runtime code.
 
-Let's connect and share our thoughts!
-
----
-
-**If you find this project helpful, please consider giving it a ⭐️!**
-
-Thank you for stopping by! 🌟
-
-
+See [LICENSE](LICENSE).
